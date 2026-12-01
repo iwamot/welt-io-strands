@@ -394,6 +394,16 @@ def _resumed(answers: Mapping[str, object]) -> Agent:
     raise RuntimeError("No interrupted agent to resume in this session.")
 
 
+# What the model is told about the thread it replies in. Welt puts each
+# person's name in front of their message, and a model told nothing about
+# it may start its own reply with a name too.
+SYSTEM_PROMPT = (
+    "You are an assistant taking part in a Slack thread, where several people may write.\n\n"
+    'Each person\'s message in the conversation starts with their name, like "@name: ", so that you can tell who said what. Your own replies are already posted under your name, so begin each reply with its content.\n\n'
+    "Your replies are shown in Slack as Markdown, so headings, lists, tables, and code blocks all display as written."
+)
+
+
 def new_agent() -> Agent:
     """
     Build the Agent of one conversation turn.
@@ -404,6 +414,7 @@ def new_agent() -> Agent:
     """
     agent = Agent(
         model=model,
+        system_prompt=SYSTEM_PROMPT,
         tools=[
             current_time,
             generate_image,
