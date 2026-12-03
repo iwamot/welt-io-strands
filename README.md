@@ -45,6 +45,8 @@ See [`examples/agent`](examples/agent) for the full version — the smallest com
 
 [`examples/harness`](examples/harness) builds an agent with Strands Harness, including shell, file, and web-fetch tools with human approval. It also shows how to bring a prototype from the Strands CLI into Welt.
 
+[`examples/ag-ui`](examples/ag-ui) is an agent that speaks AG-UI, which Welt talks to without this package.
+
 ## Supported Versions
 
 ### Welt
