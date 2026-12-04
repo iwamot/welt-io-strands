@@ -14,7 +14,7 @@ uv run --with bedrock-agentcore --with strands-harness --with welt-io-strands \
   --with "botocore[crt]" main.py
 ```
 
-The server listens on port 8080. Connect Welt using its [local Quick Start](https://github.com/iwamot/welt#quick-start). AWS credentials are resolved through the standard SDK chain; `botocore[crt]` supports credentials from `aws login`.
+The server listens on port 8080. Connect Welt using its [local Quick Start](https://github.com/iwamot/welt/tree/v0.12.0#quick-start). AWS credentials are resolved through the standard SDK chain; `botocore[crt]` supports credentials from `aws login`.
 
 `MODEL_ID` defaults to `global.anthropic.claude-sonnet-4-6`. `BEDROCK_REGION` selects the model's region; unset, it follows `BedrockModel`'s normal region resolution. Enable access to the selected model in Amazon Bedrock.
 
