@@ -50,7 +50,7 @@ dev = [
     "pip-licenses==6.0.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "strands-agents==1.68.0",
+    "strands-agents==1.69.0",
     "strands-harness==0.6.0",
     "uvicorn==0.55.0",
 ]
